@@ -326,14 +326,17 @@ class EyeLink(EyeTracker):
                 e_type = self._el.getNextData()
                 if e_type == NO_DATA:
                     break
-                elif e_type not in valid_events:
+                elif e_type == GAZE_SAMPLE:
+                    if not samples:
+                        continue
+                elif e_type not in events:
                     continue
                 event = self._el.getFloatData()
                 # If same event sent twice, stop immediately
                 if event == last_event:
                     break
-                last_sample = data
-                queue.append(data)
+                last_sample = event
+                queue.append(event)
         
         # If no gaze samples from getNextData, append latest sample
         if samples and not any_samples:

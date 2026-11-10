@@ -386,21 +386,22 @@ class EyeTracker():
         # Wrap tracker-specific eye events with pythonic EyeEvent objects
         queue = []
         for e in self._get_tracker_events(valid_events, samples):
-            if e.type == BLINK_START:
+            e_type = self._parser.get_type(e)
+            if e_type == BLINK_START:
                 queue.append(BlinkStart(e, self._parser))
-            elif e.type == BLINK_END:
+            elif e_type == BLINK_END:
                 queue.append(BlinkEnd(e, self._parser))
-            elif e.type == SACCADE_START:
+            elif e_type == SACCADE_START:
                 queue.append(SaccadeStart(e, self._parser))
-            elif e.type == SACCADE_END:
+            elif e_type == SACCADE_END:
                 queue.append(SaccadeEnd(e, self._parser))
-            elif e.type == FIXATION_START:
+            elif e_type == FIXATION_START:
                 queue.append(FixationStart(e, self._parser))
-            elif e.type == FIXATION_UPDATE:
+            elif e_type == FIXATION_UPDATE:
                 queue.append(FixationUpdate(e, self._parser))
-            elif e.type == FIXATION_END:
+            elif e_type == FIXATION_END:
                 queue.append(FixationEnd(e, self._parser))
-            elif e.type == GAZE_SAMPLE:
+            elif e_type == GAZE_SAMPLE:
                 queue.append(GazeSample(e, self._parser))
 
         return queue

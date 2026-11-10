@@ -56,6 +56,8 @@ Runtime Changes:
 * The :meth:`~klibs.KLEyeTracking.EyeTracker.get_event_queue` method for the
   ``EyeTracker`` class now returns :obj:`~klibs.KLEyeTracking.EyeEvent`
   objects instead of tracker-specific event types.
+* EyeLink EDF files are now saved with the full project name instead of always
+  being truncated to 8 characters.
 
 
 API Changes:

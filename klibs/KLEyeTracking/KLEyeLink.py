@@ -194,7 +194,7 @@ class EyeLink(EyeTracker):
         self._el.sendCommand("screen_pixel_coords = 0 0 {0} {1}".format(x_adj, y_adj))
         self._el.setLinkEventFilter("FIXATION,SACCADE,BLINK,LEFT,RIGHT")
         self._el.setLinkEventData("GAZE, GAZERES, AREA, VELOCITY") # Enables fix/sacc start events
-        self._el.openDataFile(self.edf_filename)
+        self._el.openDataFile(self.edf_filename_tmp)
         self.write("DISPLAY_COORDS 0 0 {0} {1}".format(x_adj, y_adj))
         self._el.setSaccadeVelocityThreshold(P.saccadic_velocity_threshold)
         self._el.setAccelerationThreshold(P.saccadic_acceleration_threshold)
@@ -288,7 +288,8 @@ class EyeLink(EyeTracker):
             edf_dir = P.incomplete_edf_dir if incomplete else P.edf_dir
         if not os.path.isdir(edf_dir):
             os.makedirs(edf_dir)
-        edf_path = os.path.join(edf_dir, self.edf_filename)
+        edf_name = "p{}_{}.EDF".format(P.p_id, P.project_name)
+        edf_path = os.path.join(edf_dir, edf_name)
 
         self._quitting = True
         if self._el.isRecording() == 0:
@@ -297,7 +298,7 @@ class EyeLink(EyeTracker):
         self._el.setOfflineMode()
         msecDelay(500)
         self._el.closeDataFile()
-        self._el.receiveDataFile(self.edf_filename, edf_path)
+        self._el.receiveDataFile(self.edf_filename_tmp, edf_path)
         return self._el.close()
 
 
@@ -514,10 +515,10 @@ class EyeLink(EyeTracker):
 
 
     @property
-    def edf_filename(self):
-        """str: The filename of the EDF file for the current participant, generated automatically
-        from the participant number and the project name. Can be at most 8 characters (excluding
-        the '.EDF' file extension).
+    def edf_filename_tmp(self):
+        """str: The truncated 8.3 DOS-style filename to use for the EDF file.
+
+        Used internally when creating the EDF on the tracker.
 
         """
         # EDFs require DOS-style short file names so we need to make sure name <= 8 chars

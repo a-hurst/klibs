@@ -60,6 +60,12 @@ Runtime Changes:
   being truncated to 8 characters.
 * Increased the sample rate of generated :obj:`~klibs.KLAudio.Tone` and 
   :obj:`~klibs.KLAudio.Noise` objects from 22050 Hz to 44100 Hz.
+* The default EyeLink saccade velocity threshold and saccade acceleration
+  threshold for new projects have been changed from 20 and 5000 to 30 and 9500
+  (respectively) to match the recommended values for cognitive research in the
+  EyeLink programmer's guide. This should make saccade detection for new
+  projects less sensitive to microsaccades. Old projects will not be affected
+  unless these values are manually updated in the project's `params.py` file.
 
 
 API Changes:

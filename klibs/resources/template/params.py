@@ -33,8 +33,8 @@ default_font_name = 'Hind-Medium'
 manual_eyelink_setup = False
 manual_eyelink_recording = False
 
-saccadic_velocity_threshold = 20
-saccadic_acceleration_threshold = 5000
+saccadic_velocity_threshold = 30
+saccadic_acceleration_threshold = 9500
 saccadic_motion_threshold = 0.15
 
 #########################################

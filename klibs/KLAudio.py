@@ -189,10 +189,10 @@ class Noise(AudioClip):
         """Generates a single channel of random noise.
         
         """
-        max_int = 2**16/2 - 1 # 32767, which is the max/min value for a signed 16-bit int
+        max_int = 2**15 - 1 # 32767, which is the max/min value for a signed 16-bit int
         dtype = np.int16 # Default audio format for SDL_Mixer is signed 16-bit integer
-        sample_rate = 44100/2 # sample rate for each channel is 22050 kHz, so 44100 total.
-        size = int((duration/1000.0)*sample_rate)
+        sample_rate = 44100
+        size = int((duration / 1000.0) * sample_rate)
         
         if color == "white":
             arr = np.random.uniform(low=-1.0, high=1.0, size=size) * max_int
@@ -237,15 +237,15 @@ class Tone(AudioClip):
         """Generates a single channel of tone at a given frequency.
         
         """
-        max_int = 2**16/2 - 1 # 32767, which is the max/min value for a signed 16-bit int
+        max_int = 2**15 - 1 # 32767, which is the max/min value for a signed 16-bit int
         dtype = np.int16 # Default audio format for SDL_Mixer is signed 16-bit integer
-        sample_rate = 44100/2 # sample rate for each channel is 22050 kHz, so 44100 total.
-        size = int((duration/1000.0)*sample_rate)
+        sample_rate = 44100
+        size = int((duration / 1000.0) * sample_rate)
         
         if wavetype == "sine":
-            arr = np.sin(np.pi * np.arange(size)/sample_rate * hz) * max_int
+            arr = np.sin(2 * np.pi * np.arange(size)/sample_rate * hz) * max_int
         elif wavetype == "square":
-            arr = np.sin(np.pi * np.arange(size)/sample_rate * hz)
+            arr = np.sin(2 * np.pi * np.arange(size)/sample_rate * hz)
             arr = np.sign(arr) * max_int
         
         return arr.astype(dtype)

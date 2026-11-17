@@ -58,6 +58,8 @@ Runtime Changes:
   objects instead of tracker-specific event types.
 * EyeLink EDF files are now saved with the full project name instead of always
   being truncated to 8 characters.
+* Increased the sample rate of generated :obj:`~klibs.KLAudio.Tone` and 
+  :obj:`~klibs.KLAudio.Noise` objects from 22050 Hz to 44100 Hz.
 
 
 API Changes:
@@ -127,6 +129,8 @@ Fixed Bugs:
   of spokes) could be clipped during rendering if rotated.
 * Fixed a bug where the corners of Arrows and Triangles were clipped if rendered
   with a stroke.
+* Fixed the duration of generated tones, which were previously half the reported
+  duration (e.g. a 100 ms tone would only last 50 ms).
 
 
 0.7.8b2

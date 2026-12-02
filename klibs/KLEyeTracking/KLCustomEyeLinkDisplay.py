@@ -171,6 +171,10 @@ class ELCustomDisplay(pylink.EyeLinkCustomDisplay):
                 if key == pylink.ESC_KEY and not self.tracker.in_setup:  
                     key = pylink.JUNK_KEY
                 keys.append(pylink.KeyInput(key, keysym.mod))
+            elif event.type == sdl2.SDL_CONTROLLERBUTTONDOWN:
+                # Register A button presses as space bar (drift correct) presses
+                if event.cbutton.button == sdl2.SDL_CONTROLLER_BUTTON_A:
+                    keys.append(pylink.KeyInput(sdl2.SDLK_SPACE))
         return keys
 
     def get_mouse_state(self):

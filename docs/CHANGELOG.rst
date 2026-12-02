@@ -66,6 +66,9 @@ Runtime Changes:
   EyeLink programmer's guide. This should make saccade detection for new
   projects less sensitive to microsaccades. Old projects will not be affected
   unless these values are manually updated in the project's `params.py` file.
+* Added support for performing a drift correct by pressing the 'A' button on
+  a connected game controller (provided the controller is supported by SDL2
+  and has been initialized).
 
 
 API Changes:

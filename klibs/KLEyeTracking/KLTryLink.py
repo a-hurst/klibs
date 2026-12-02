@@ -17,7 +17,7 @@ from klibs.KLUserInterface import (
 from klibs.KLEyeTracking.KLEyeTracker import EyeTracker, EventParser
 from klibs.KLEyeTracking.utils import GazeEventGenerator
 
-from sdl2 import SDL_GetTicks, SDL_Delay
+import sdl2
 from sdl2.ext import cursor_hidden, mouse_button_state
 
 
@@ -255,13 +255,12 @@ class TryLink(EyeTracker):
         dc_boundary = CircleBoundary('dc_target', loc, P.screen_y // 30)
         done = False
         while not done:
-            SDL_Delay(2) # required for pump() to reliably return mousebuttondown events
+            sdl2.SDL_Delay(2) # required for pump() to reliably return click events
             q = pump(True)
             ui_request(queue=q)
             mouse_xy = mouse_pos(False)
             if mouse_xy in dc_boundary:
                 if mouse_clicked(released=True, queue=q):
-                    dist_px = line_segment_len(mouse_xy, loc)
                     done = True
                 elif key_pressed(' ', queue=q):
                     space_pressed = True
@@ -269,12 +268,19 @@ class TryLink(EyeTracker):
                     # Ignore key release unless we also logged the key press
                     # (prevents trial ended by space press from skipping DC)
                     if space_pressed:
-                        dist_px = line_segment_len(mouse_xy, loc)
                         done = True
+                # Check for 'A' presses on a connected controller as well
+                # TODO: Document once actual controller support added
+                for event in q:
+                    if event.type == sdl2.SDL_CONTROLLERBUTTONDOWN:
+                        if event.cbutton.button == sdl2.SDL_CONTROLLER_BUTTON_A:
+                            done = True
+                            break
 
         if mouse_hidden:
             hide_cursor()
 
+        dist_px = line_segment_len(mouse_xy, loc)
         return round(px_to_deg(dist_px), 2)
 
 

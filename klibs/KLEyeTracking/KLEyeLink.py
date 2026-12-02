@@ -297,8 +297,10 @@ class EyeLink(EyeTracker):
             self._recording = False
         self._el.setOfflineMode()
         msecDelay(500)
-        self._el.closeDataFile()
-        self._el.receiveDataFile(self.edf_filename_tmp, edf_path)
+        if self.initialized:
+            # Only attempt to transfer EDF if there's one to transfer
+            self._el.closeDataFile()
+            self._el.receiveDataFile(self.edf_filename_tmp, edf_path)
         return self._el.close()
 
 

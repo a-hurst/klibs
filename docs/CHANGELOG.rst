@@ -137,6 +137,9 @@ Fixed Bugs:
   with a stroke.
 * Fixed the duration of generated tones, which were previously half the reported
   duration (e.g. a 100 ms tone would only last 50 ms).
+* klibs will no longer try (and fail) to transfer the EDF from an EyeLink eye
+  tracker on exit if the task is quit before the EDF is created in the first
+  place (e.g. during demographics collection).
 
 
 0.7.8b2

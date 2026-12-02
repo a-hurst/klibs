@@ -278,7 +278,9 @@ class TryLink(EyeTracker):
         return round(px_to_deg(dist_px), 2)
 
 
-    def drift_correct(self, location=None, target=None, fill_color=None, draw_target=True):
+    def drift_correct(
+        self, location=None, target=None, fill_color=None, bg_callback=None
+    ):
         """Interactively checks the accuracy of the tracker's calibration.
         
         In TryLink mode, drift correct targets are presented on screen exactly as
@@ -293,15 +295,14 @@ class TryLink(EyeTracker):
                 the drift correct target. Defaults to a circular target.
             fill_color (tuple, optional): The fill colour to use for the background of
                 the drift correct screen. Defaults to ``P.default_fill_color``.
-            draw_target (bool, optional): If True, this method will draw and present the
-                drift correct target when called. If False it will not draw the target,
-                allowing the use of custom drift correct screens. Defaults to True.
+            bg_callback (optional): An optional callback function for drawing background
+                stimuli to the drift correct screen.
 
         Returns:
             float: The magnitude of the measured drift (in degrees of visual angle).
 
         """
-        return EyeTracker.drift_correct(self, location, target, fill_color, draw_target)
+        return EyeTracker.drift_correct(self, location, target, fill_color, bg_callback)
 
 
     def gaze(self, return_integers=True, binocular_mode=RIGHT_EYE):

@@ -664,7 +664,9 @@ class EyeTracker():
         return False
 
 
-    def drift_correct(self, location=None, target=None, fill_color=None, draw_target=True):
+    def drift_correct(
+        self, location=None, target=None, fill_color=None, bg_callback=None
+    ):
         """Interactively checks the accuracy of the tracker's calibration.
         
         Over the course of a session, the accuracy of an eye tracker's calibration can
@@ -678,6 +680,11 @@ class EyeTracker():
         error level is acceptable (either by re-trying the drift correct or by
         recalibrating the tracker).
 
+        If you want to customize the drift correct stimuli for your task, you can define
+        a custom location, target image, and fill colour to use. You can also provide a
+        callback function that draws background stimuli for the drift correct screen
+        (e.g. a stimulus array).
+
         On older EyeLink models (EyeLink I & II), the recorded drift is used to adjust
         the calibration for improved accuracy on future trials. On newer models
         (EyeLink 1000 and up), drift correction does not try to improve the calibration.
@@ -689,9 +696,8 @@ class EyeTracker():
                 the drift correct target. Defaults to a circular target.
             fill_color (tuple, optional): The fill colour to use for the background of
                 the drift correct screen. Defaults to ``P.default_fill_color``.
-            draw_target (bool, optional): If True, this method will draw and present the
-                drift correct target when called. If False it will not draw the target,
-                allowing the use of custom drift correct screens. Defaults to True.
+            bg_callback (optional): An optional callback function for drawing background
+                stimuli to the drift correct screen.
 
         Returns:
             float: The magnitude of the measured drift (in degrees of visual angle).
@@ -702,16 +708,17 @@ class EyeTracker():
         location = P.screen_c if location is None else location
         if not iterable(location):
             raise ValueError("'location' must be a pair of (x, y) pixel coordinates.")
+        bg_callback = bg_callback if bg_callback else lambda: None
 
         # Define a function that presents the DC target (for use as a callback)
         def draw_drift_correct():
             fill(P.default_fill_color if not fill_color else fill_color)
+            bg_callback()
             blit(target, 5, location)
             flip()
 
         # Draw the drift correct target to the screen
-        if draw_target:
-            draw_drift_correct()
+        draw_drift_correct()
 
         # Actually perform drift correct for the current tracker
         return self._drift_correct(location, draw_drift_correct)

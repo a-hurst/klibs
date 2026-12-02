@@ -115,6 +115,12 @@ API Changes:
 * Added a new method :meth:`~klibs.KLEyeTracking.EyeTracker.get_sample` to
   retrieve the most recent :obj:`~klibs.KLEyeTracking.GazeSample` event from
   the tracker.
+* Changed :meth:`~klibs.KLEyeTracking.EyeTracker.drift_correct` to remove the
+  `draw_target` option (which never worked correctly) and replace it with
+  a `bg_callback` parameter that takes a callback to draw background stimuli
+  for drift correct screens. This is needed because if the tracker is
+  recalibrated during drift correct, the stimuli need to be drawn to the screen
+  again afterwards (requiring the callback).
 
 
 Fixed Bugs:
